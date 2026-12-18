@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="tangerine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAMI.DRAFT — Ayobami D. Bobade | Product & UI/UX Designer</title>
+
+  <!-- Expressive Out-of-the-Box Google Fonts: Syne (800 Display), Fraunces (Optical Italic Serif), IBM Plex Mono (Technical Stamps) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600;1,9..144,700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS: STRICTLY BRIGHT, WARM, RETRO NEO-BRUTALIST PALETTES
+       ========================================================================== */
+    :root {
+      --paper: #FFF7E8;
+      --paper-alt: #FFEFC7;
+      --white: #FFFDF9;
+      --ink: #1A1412;
+      --ink-soft: #433733;
+
+      /* Fixed Retro Secondary Swatches */
+      --tangerine: #FF5E1A;
+      --cobalt: #1E40FF;
+      --lime: #B8FF00;
+      --coral: #FF4D8D;
+      --sunflower: #FFD600;
+      --mint: #2CE69B;
+      --plum: #6C2BD9;
+
+      /* Active Theme Palette (Switchable via Hero Drafting Card) */
+      --accent-1: #FF5E1A; /* Primary Hero Accent */
+      --accent-1-ink: #1A1412;
+      --accent-2: #1E40FF; /* Secondary Blueprint Accent */
+      --accent-2-ink: #FFFDF9;
+      --accent-3: #B8FF00; /* Highlight Sticker Accent */
+      --accent-3-ink: #1A1412;
+
+      /* Fonts */
+      --font-display: 'Syne', sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+      /* Brutalist Structural Tokens */
+      --border: 3px solid var(--ink);
+      --border-thin: 2px solid var(--ink);
+      --shadow-sm: 3px 3px 0px var(--ink);
+      --shadow: 5px 5px 0px var(--ink);
+      --shadow-lg: 8px 8px 0px var(--ink);
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Switchable Palette 2: Matcha / Coral */
+    html[data-palette="matcha"] {
+      --paper: #F6FBEA;
+      --paper-alt: #E9F7C8;
+      --accent-1: #FF4D8D;
+      --accent-1-ink: #1A1412;
+      --accent-2: #00A86B;
+      --accent-2-ink: #FFFDF9;
+      --accent-3: #FFD600;
+      --accent-3-ink: #1A1412;
+    }
+
+    /* Switchable Palette 3: Sunflower / Plum */
+    html[data-palette="sunflower"] {
+      --paper: #FFF9E2;
+      --paper-alt: #FFF0B3;
+      --accent-1: #FFD600;
+      --accent-1-ink: #1A1412;
+      --accent-2: #6C2BD9;
+      --accent-2-ink: #FFFDF9;
+      --accent-3: #FF5E1A;
+      --accent-3-ink: #1A1412;
+    }
+
+    /* ==========================================================================
+       RESET & PAPER DOT-GRID TEXTURE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(26, 20, 18, 0.14) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.3s var(--ease-pop);
+      line-height: 1.45;
+    }
+
+    ::selection {
+      background: var(--accent-3);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-variation-settings: "opsz" 72, "SOFT" 100;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 3vw, 2.25rem);
+    }
+
+    /* Tactile Neo-Brutalist Button Press */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow);
+      transition: transform 0.14s var(--ease-pop), box-shadow 0.14s var(--ease-pop), background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--accent-1);
+      color: var(--accent-1-ink);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .btn-cobalt {
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+    }
+
+    /* ==========================================================================
+       1. TOP RETRO TICKER TAPE & HEADER
+       ========================================================================== */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--accent-3);
+      border-bottom: var(--border);
+      padding: 0.55rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: marquee 28s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--paper);
+      border-bottom: var(--border);
+      padding: 0.85rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: var(--sunflower);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.75rem;
+      box-shadow: var(--shadow-sm);
+      display: inline-block;
+    }
+
+    .vol-sticker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--coral);
+      color: var(--ink);
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      padding: 0.22rem 0.6rem;
+      transform: rotate(-6deg);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .live-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--white);
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.75rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tangerine);
+      border: 1.5px solid var(--ink);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.42rem 0.9rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.14s var(--ease-pop), background-color 0.2s ease, box-shadow 0.14s var(--ease-pop);
+    }
+
+    .nav-pill:hover {
+      background: var(--accent-3);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: clamp(2.5rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: clamp(2rem, 4vw, 3.25rem);
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .sticker-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sticker-lime { background: var(--accent-3); color: var(--accent-3-ink); transform: rotate(-1.5deg); }
+    .sticker-cobalt { background: var(--accent-2); color: var(--accent-2-ink); transform: rotate(1.5deg); }
+    .sticker-coral { background: var(--coral); color: var(--ink); transform: rotate(-1deg); }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title .serif-italic {
+      display: inline-block;
+      color: var(--accent-2);
+      font-size: 1.08em;
+      line-height: 0.95;
+      padding-right: 0.08em;
+      text-decoration: underline;
+      text-decoration-thickness: 5px;
+      text-decoration-color: var(--accent-3);
+      text-underline-offset: 6px;
+    }
+
+    .hero-bio {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 1.75vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Right Side: Retro Drafting Card / Architectural Spec Stamp + Palette Switcher */
+    .drafting-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: rotate(1.5deg);
+      transition: transform 0.25s var(--ease-pop);
+    }
+
+    .drafting-card:hover {
+      transform: rotate(0deg);
+    }
+
+    .drafting-card-head {
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+      padding: 0.85rem 1.25rem;
+      border-bottom: var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .drafting-card-body {
+      padding: 1.35rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .spec-stamp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .spec-mini {
+      background: var(--paper-alt);
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .spec-mini .k {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      display: block;
+    }
+
+    .spec-mini .v {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    .blueprint-seal {
+      border: 2.5px dashed var(--ink);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      background: var(--accent-3);
+      color: var(--accent-3-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .seal-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .seal-icon {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: var(--border-thin);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transform: rotate(-10deg);
+    }
+
+    .palette-switcher {
+      border-top: var(--border-thin);
+      padding-top: 1rem;
+    }
+
+    .palette-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .swatch-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.14s var(--ease-pop), box-shadow 0.14s var(--ease-pop);
+    }
+
+    .swatch-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .swatch-btn.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .dot-pair {
+      display: inline-flex;
+    }
+
+    .dot-pair i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+    }
+
+    .dot-pair i + i {
+      margin-left: -4px;
+    }
+
+    /* ==========================================================================
+       SHARED SECTION HEADINGS
+       ========================================================================== */
+    .section {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+      border-top: var(--border);
+    }
+
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+    }
+
+    .section-heading .serif-italic {
+      color: var(--accent-1);
+    }
+
+    /* ==========================================================================
+       3. PHILOSOPHY / MANIFESTO CARDS
+       ========================================================================== */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .manifesto-card {
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop);
+    }
+
+    .manifesto-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .manifesto-card.card-1 { background: var(--sunflower); }
+    .manifesto-card.card-2 { background: var(--mint); }
+    .manifesto-card.card-3 { background: #FFD1E1; }
+
+    .manifesto-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--white);
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.7rem;
+      display: inline-block;
+      align-self: flex-start;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .manifesto-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .manifesto-card p {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       4. SELECTED WORKS (FILTERABLE RETRO CARDS + DRAWER)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-tab {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.48rem 1rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s var(--ease-pop), background-color 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .filter-tab.active {
+      background: var(--accent-2);
+      color: var(--accent-2-ink);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.65rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop);
+    }
+
+    .project-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .project-card-band {
+      padding: 0.85rem 1.25rem;
+      border-bottom: var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .band-tangerine { background: var(--tangerine); color: var(--ink); }
+    .band-cobalt { background: var(--cobalt); color: var(--white); }
+    .band-lime { background: var(--lime); color: var(--ink); }
+    .band-coral { background: var(--coral); color: var(--ink); }
+    .band-sunflower { background: var(--sunflower); color: var(--ink); }
+    .band-plum { background: var(--plum); color: var(--white); }
+
+    .project-card-body {
+      padding: 1.4rem 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.9rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .project-desc {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .metric-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .metric-chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.28rem 0.6rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      background: var(--paper-alt);
+    }
+
+    .project-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 2px dashed rgba(26, 20, 18, 0.22);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       5. RETRO LIBRARY INDEX CARDS (ACADEMIC, COMMUNITY & HONORS)
+       ========================================================================== */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .index-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.3rem 1.4rem;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(30, 64, 255, 0.14) 28px
+      );
+      position: relative;
+    }
+
+    .index-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      border-bottom: var(--border-thin);
+      border-radius: 11px 11px 0 0;
+      background: var(--accent-1);
+    }
+
+    .index-card.top-cobalt::before { background: var(--cobalt); }
+    .index-card.top-lime::before { background: var(--lime); }
+    .index-card.top-coral::before { background: var(--coral); }
+    .index-card.top-sunflower::before { background: var(--sunflower); }
+    .index-card.top-mint::before { background: var(--mint); }
+
+    .index-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      margin-top: 0.6rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      border: 1.5px solid var(--cobalt);
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      transform: rotate(-2deg);
+      background: var(--white);
+    }
+
+    .index-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .index-card p {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       6. TOOLKIT & SPECS STICKER WALL
+       ========================================================================== */
+    .sticker-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      padding: 2rem;
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tool-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.15rem;
+      border: var(--border);
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-pop);
+    }
+
+    .tool-sticker:hover {
+      transform: rotate(0deg) translate(-2px, -3px) scale(1.04) !important;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .tool-sticker small {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.85;
+      border-left: 1.5px solid currentColor;
+      padding-left: 0.45rem;
+    }
+
+    .st-1 { background: var(--sunflower); transform: rotate(-2deg); }
+    .st-2 { background: var(--coral); transform: rotate(1.5deg); }
+    .st-3 { background: var(--lime); transform: rotate(-1deg); }
+    .st-4 { background: var(--cobalt); color: var(--white); transform: rotate(2deg); }
+    .st-5 { background: var(--paper-alt); transform: rotate(-1.5deg); }
+    .st-6 { background: var(--mint); transform: rotate(1.2deg); }
+    .st-7 { background: var(--tangerine); transform: rotate(-2.2deg); }
+    .st-8 { background: var(--plum); color: var(--white); transform: rotate(1.8deg); }
+
+    /* ==========================================================================
+       7. CONTACT FOOTER
+       ========================================================================== */
+    .footer-banner {
+      background: var(--accent-1);
+      color: var(--accent-1-ink);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: clamp(2.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .footer-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 5.8vw, 4.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      max-width: 12ch;
+    }
+
+    .footer-banner h2 .serif-italic {
+      color: var(--white);
+      text-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .copy-toast {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.75rem 0 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       SLIDE-OVER CASE STUDY DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 20, 18, 0.48);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(620px, 100vw);
+      background: var(--paper);
+      border-left: var(--border);
+      z-index: 210;
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease-pop);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 1rem 1.5rem;
+      border-bottom: var(--border);
+      background: var(--sunflower);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .drawer-close {
+      background: var(--white);
+      border: var(--border-thin);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .drawer-close:hover {
+      background: var(--coral);
+    }
+
+    .drawer-body {
+      padding: 1.75rem 1.5rem 2.75rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .drawer-sub {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin-top: 0.35rem;
+    }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .drawer-metric-box {
+      background: var(--white);
+      border: var(--border-thin);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawer-metric-box strong {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      display: block;
+    }
+
+    .drawer-metric-box span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .drawer-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--lime);
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border: var(--border-thin);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .drawer-list li {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.5;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .drawer-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .works-grid,
+      .manifesto-grid,
+      .ledger-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .drafting-card {
+        transform: rotate(0deg);
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .works-grid,
+      .manifesto-grid,
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+      .live-stamp {
+        display: none;
+      }
+      .sticker-wall {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. TOP RETRO TICKER TAPE -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span>★ LAGOS, NG • WAT LIVE TIME</span>
+      <span>★ PRODUCT &amp; UI/UX DESIGNER</span>
+      <span>★ UNILAG BUILDING &amp; WOODWORK TECH</span>
+      <span>★ 4 YEARS EXPERIENCE</span>
+      <span>★ FINTECH • REAL ESTATE • EDTECH</span>
+      <span>★ OPEN FOR COLLABORATION</span>
+      <span>★ LAGOS, NG • WAT LIVE TIME</span>
+      <span>★ PRODUCT &amp; UI/UX DESIGNER</span>
+      <span>★ UNILAG BUILDING &amp; WOODWORK TECH</span>
+      <span>★ 4 YEARS EXPERIENCE</span>
+      <span>★ FINTECH • REAL ESTATE • EDTECH</span>
+      <span>★ OPEN FOR COLLABORATION</span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#top" class="wordmark">BAMI.DRAFT</a>
+        <span class="vol-sticker">VOL. 04</span>
+        <span class="live-stamp">
+          <span class="live-dot"></span>
+          <span id="wat-clock">--:--:-- WAT</span>
+        </span>
+      </div>
+
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <a href="#works" class="nav-pill">Works</a>
+        <a href="#manifesto" class="nav-pill">Manifesto</a>
+        <a href="#toolkit" class="nav-pill">Toolkit</a>
+        <a href="#contact" class="nav-pill">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="sticker-badge sticker-lime">4 YRS EXP</span>
+            <span class="sticker-badge sticker-cobalt">UNILAG '26</span>
+            <span class="sticker-badge sticker-coral">LAGOS → WORLD</span>
+          </div>
+
+          <h1 class="hero-title">
+            I draft digital products like <span class="serif-italic">real buildings.</span>
+          </h1>
+
+          <p class="hero-bio">
+            Hey, I’m <strong>Ayobami D. Bobade (Bami)</strong>—a Product &amp; UI/UX Designer from Lagos, Nigeria with a formal foundation in <strong>Building &amp; Woodwork Technology</strong> and AutoCAD. I blend architectural structure with joyful, accessible digital craft.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#works" class="btn btn-primary">Explore Selected Works →</a>
+            <a href="#contact" class="btn btn-secondary">Say Hello / Hire Bami</a>
+          </div>
+        </div>
+
+        <!-- PLAYFUL RETRO DRAFTING CARD & PALETTE SWITCHER -->
+        <aside class="drafting-card" aria-label="Architectural Spec Stamp and Palette Switcher">
+          <div class="drafting-card-head">
+            <span>SPEC CARD // A-04</span>
+            <span>EST. 2022</span>
+          </div>
+          <div class="drafting-card-body">
+            <div class="spec-stamp-row">
+              <div class="spec-mini">
+                <span class="k">Base Station</span>
+                <span class="v">Lagos, NG</span>
+              </div>
+              <div class="spec-mini">
+                <span class="k">Coordinates</span>
+                <span class="v">6.52°N, 3.38°E</span>
+              </div>
+              <div class="spec-mini">
+                <span class="k">Education</span>
+                <span class="v">B.Sc. Ed UNILAG</span>
+              </div>
+              <div class="spec-mini">
+                <span class="k">Core Craft</span>
+                <span class="v">Figma + AutoCAD</span>
+              </div>
+            </div>
+
+            <div class="blueprint-seal">
+              <div class="seal-text">
+                APPROVED FOR PRODUCTION<br />
+                WCAG ACCESSIBLE • ZERO FLUFF
+              </div>
+              <div class="seal-icon">OK!</div>
+            </div>
+
+            <div class="palette-switcher">
+              <span class="palette-label">Flip Accent Palette</span>
+              <div class="swatch-buttons">
+                <button class="swatch-btn active" type="button" data-set-palette="tangerine">
+                  <span class="dot-pair">
+                    <i style="background:#FF5E1A"></i>
+                    <i style="background:#1E40FF"></i>
+                  </span>
+                  Tangerine/Cobalt
+                </button>
+                <button class="swatch-btn" type="button" data-set-palette="matcha">
+                  <span class="dot-pair">
+                    <i style="background:#00A86B"></i>
+                    <i style="background:#FF4D8D"></i>
+                  </span>
+                  Matcha/Coral
+                </button>
+                <button class="swatch-btn" type="button" data-set-palette="sunflower">
+                  <span class="dot-pair">
+                    <i style="background:#FFD600"></i>
+                    <i style="background:#6C2BD9"></i>
+                  </span>
+                  Sunflower/Plum
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. PHILOSOPHY / MANIFESTO -->
+    <section id="manifesto" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-tag">01 // Manifesto</span>
+            <h2 class="section-heading">
+              From Timber &amp; CAD to <span class="serif-italic">Pixels.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="manifesto-grid">
+          <article class="manifesto-card card-1">
+            <span class="manifesto-num">PRINCIPLE 01</span>
+            <h3>Structural Discipline</h3>
+            <p>
+              Studying Building &amp; Woodwork Technology at UNILAG taught me that good joints carry weight quietly. I bring that same AutoCAD drafting rigor to layout grids, spacing tokens, and component hierarchy.
+            </p>
+          </article>
+
+          <article class="manifesto-card card-2">
+            <span class="manifesto-num">PRINCIPLE 02</span>
+            <h3>Inclusive &amp; WCAG First</h3>
+            <p>
+              Design is only sharp if real people can use it comfortably. I prioritize high-contrast readability, clear tap targets, and calm onboarding flows built for mobile realities across Nigeria and beyond.
+            </p>
+          </article>
+
+          <article class="manifesto-card card-3">
+            <span class="manifesto-num">PRINCIPLE 03</span>
+            <h3>AI-Accelerated Systems</h3>
+            <p>
+              I pair human taste and mentoring instinct with modern AI workflows—Figma AI, Claude, and ChatGPT—to explore faster, cut repetitive busywork, and hand off cleaner systems to engineering teams.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED WORKS (FILTERABLE + DRAWER) -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-tag">02 // Selected Works</span>
+            <h2 class="section-heading">
+              Built, Shipped &amp; <span class="serif-italic">Drafted.</span>
+            </h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab active" type="button" data-filter="all">All (06)</button>
+            <button class="filter-tab" type="button" data-filter="fintech">Fintech</button>
+            <button class="filter-tab" type="button" data-filter="edtech">EdTech</button>
+            <button class="filter-tab" type="button" data-filter="case-study">Case Studies</button>
+          </div>
+        </div>
+
+        <div id="works-grid" class="works-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMMUNITY, ACADEMIC & HONORS LEDGER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-tag">03 // Library Ledger</span>
+            <h2 class="section-heading">
+              Degrees, Guilds &amp; <span class="serif-italic">Honors.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="ledger-grid">
+          <div class="index-card">
+            <span class="index-stamp">SEPT 2026</span>
+            <h3>B.Sc. Ed, UNILAG</h3>
+            <p>Building &amp; Woodwork Technology. Final-year research on the influence of CAD packages on building drawing performance.</p>
+          </div>
+
+          <div class="index-card top-cobalt">
+            <span class="index-stamp">2026 CERT</span>
+            <h3>TS Academy</h3>
+            <p>Product Design Certificate covering end-to-end UI/UX research, prototyping, and scalable design systems.</p>
+          </div>
+
+          <div class="index-card top-lime">
+            <span class="index-stamp">VOLUNTEER</span>
+            <h3>ECX Unilag</h3>
+            <p>Engineering Career Expo community contributor, mentoring students entering product and UI/UX design.</p>
+          </div>
+
+          <div class="index-card top-coral">
+            <span class="index-stamp">COMMUNITY</span>
+            <h3>SCA Unilag</h3>
+            <p>She Code Africa UNILAG volunteer supporting workshops, design critiques, and inclusive peer learning.</p>
+          </div>
+
+          <div class="index-card top-sunflower">
+            <span class="index-stamp">MENTOR</span>
+            <h3>PYC Mentoring</h3>
+            <p>Guiding junior designers through Figma fundamentals, visual hierarchy, and portfolio storytelling.</p>
+          </div>
+
+          <div class="index-card top-mint">
+            <span class="index-stamp">2022 HONOR</span>
+            <h3>Technovation Girls</h3>
+            <p>Global Semifinalist team member—collaborating on problem framing, mobile UX, and pitch execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TOOLKIT & SPECS STICKER WALL -->
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-tag">04 // Toolkit</span>
+            <h2 class="section-heading">
+              Tools on My <span class="serif-italic">Drafting Desk.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="sticker-wall">
+          <span class="tool-sticker st-1">Figma <small>Primary</small></span>
+          <span class="tool-sticker st-2">Framer <small>Web</small></span>
+          <span class="tool-sticker st-3">Spline <small>3D</small></span>
+          <span class="tool-sticker st-4">AutoCAD <small>Drafting</small></span>
+          <span class="tool-sticker st-5">Notion <small>Docs</small></span>
+          <span class="tool-sticker st-6">Jira <small>Sprints</small></span>
+          <span class="tool-sticker st-7">WCAG <small>A11y</small></span>
+          <span class="tool-sticker st-8">ChatGPT <small>AI</small></span>
+          <span class="tool-sticker st-1">Figma AI <small>AI</small></span>
+          <span class="tool-sticker st-2">Claude <small>AI</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT FOOTER -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="footer-banner">
+          <span class="sticker-badge sticker-lime">OPEN FOR PROJECTS &amp; ROLES</span>
+          <h2>
+            LET’S BUILD SOMETHING <span class="serif-italic">LOUD.</span>
+          </h2>
+          <div class="footer-actions">
+            <button id="copy-email-btn" class="btn btn-secondary" type="button">
+              Copy Email — hello@bami.design
+            </button>
+            <a href="#works" class="btn btn-cobalt">Back to Projects ↑</a>
+            <span id="copy-toast" class="copy-toast" aria-live="polite">COPIED! READY TO SEND ✦</span>
+          </div>
+        </div>
+
+        <footer class="footer-bottom">
+          <span>© 2026 Ayobami D. Bobade (Bami)</span>
+          <span>Drafted in Lagos, Nigeria • No Dark Mode Allowed</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER CASE STUDY DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="case-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <span id="drawer-tag">PROJECT // 01</span>
+      <button id="drawer-close" class="drawer-close" type="button">CLOSE [ESC]</button>
+    </div>
+    <div id="drawer-body" class="drawer-body">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <script>
+    /* ==========================================================================
+       1. PORTFOLIO PROJECT DATA
+       ========================================================================== */
+    const PROJECTS = [
+      {
+        id: "01",
+        title: "Owave / iRaters",
+        category: "fintech",
+        categoryLabel: "Fintech",
+        bandClass: "band-tangerine",
+        summary: "End-to-end redesign of the iRaters fintech app paired with a reusable Figma design system.",
+        metrics: ["+25% Onboarding", "-25% Screens", "-40% Handoff Time"],
+        role: "Product & UI/UX Designer",
+        year: "2025",
+        overview:
+          "Redesigned the core iRaters fintech experience to strip out unnecessary steps and unify product screens under a strict, reusable design system—delivering faster builds for engineers and smoother onboarding for users.",
+        highlights: [
+          "Cut total screen count by 25% by merging redundant confirmation and KYC steps.",
+          "Lifted onboarding completion by 25% through clearer hierarchy and friction-free forms.",
+          "Reduced design-to-dev handoff time by 40% with documented components and tokens."
+        ],
+        drawerMetrics: [
+          { val: "+25%", lbl: "Onboarding" },
+          { val: "-25%", lbl: "Screen Count" },
+          { val: "-40%", lbl: "Handoff Time" }
+        ]
+      },
+      {
+        id: "02",
+        title: "Sphiderass Web",
+        category: "case-study",
+        categoryLabel: "Real Estate & Events",
+        bandClass: "band-cobalt",
+        summary: "Real estate platform, event ticketing app, and corporate website engineered for engagement.",
+        metrics: ["+45% Session Duration", "3 Unified Products"],
+        role: "UI/UX Designer",
+        year: "2024",
+        overview:
+          "Designed a connected suite of web experiences spanning real estate listings, event ticketing, and the core Sphiderass corporate site—keeping visual character bold while making core user journeys effortless.",
+        highlights: [
+          "Boosted session duration by 45% through clearer property discovery and scanning.",
+          "Simplified event ticketing checkout for fast completion on mobile browsers.",
+          "Unified brand voice and layout rhythm across three distinct web products."
+        ],
+        drawerMetrics: [
+          { val: "+45%", lbl: "Session Duration" },
+          { val: "3x", lbl: "Web Products" }
+        ]
+      },
+      {
+        id: "03",
+        title: "Innovision Academy",
+        category: "edtech",
+        categoryLabel: "EdTech",
+        bandClass: "band-lime",
+        summary: "Mobile-first e-learning platform built for secondary school and university students.",
+        metrics: ["Mobile-First", "2 Student Tiers"],
+        role: "Product Designer",
+        year: "2024",
+        overview:
+          "Crafted an approachable, distraction-free learning interface tailored to Nigerian secondary school and university students studying primarily on mobile devices.",
+        highlights: [
+          "Designed thumb-friendly navigation and modular lesson cards for smaller screens.",
+          "Applied high-contrast typography and calm progress cues to reduce quiz anxiety.",
+          "Structured courses for both secondary school and university curricula."
+        ],
+        drawerMetrics: [
+          { val: "100%", lbl: "Mobile-First" },
+          { val: "2 Tiers", lbl: "Student Levels" }
+        ]
+      },
+      {
+        id: "04",
+        title: "TakeCare",
+        category: "case-study",
+        categoryLabel: "Emergency Case Study",
+        bandClass: "band-coral",
+        summary: "Medical & safety emergency response app case study designed specifically for Nigeria.",
+        metrics: ["1-Tap Alert", "High-Contrast UI"],
+        role: "Case Study Lead",
+        year: "2025",
+        overview:
+          "A focused UI/UX case study exploring how to keep an emergency preparedness app calm, legible, and immediately actionable during high-stress medical or safety situations in Nigeria.",
+        highlights: [
+          "Created oversized touch targets and unambiguous 1-tap emergency triggers.",
+          "Prioritized WCAG-compliant high-contrast states for low-light environments.",
+          "Paired reassuring preparedness guides with unmistakable live alert flows."
+        ],
+        drawerMetrics: [
+          { val: "1-Tap", lbl: "Emergency Trigger" },
+          { val: "WCAG", lbl: "High Contrast" }
+        ]
+      },
+      {
+        id: "05",
+        title: "Amac App",
+        category: "fintech",
+        categoryLabel: "Crypto Wallet",
+        bandClass: "band-sunflower",
+        summary: "Freelance mobile cryptocurrency wallet UI/UX built around clarity and trust.",
+        metrics: ["Freelance Ship", "Zero Clutter UI"],
+        role: "Freelance UI/UX Designer",
+        year: "2024",
+        overview:
+          "Designed a clean, human-friendly mobile crypto wallet that replaces intimidating Web3 clutter with transparent balances, clear fee summaries, and confident transaction confirmation flows.",
+        highlights: [
+          "Streamlined send, receive, and swap journeys to minimize user error.",
+          "Presented portfolio balances and network fees with crisp typographic hierarchy.",
+          "Delivered responsive prototypes ready for direct developer implementation."
+        ],
+        drawerMetrics: [
+          { val: "Clean", lbl: "Wallet Hierarchy" },
+          { val: "Mobile", lbl: "End-to-End UX" }
+        ]
+      },
+      {
+        id: "06",
+        title: "Nairaland Redesign",
+        category: "case-study",
+        categoryLabel: "Community Redesign",
+        bandClass: "band-plum",
+        summary: "Modernizing readability, navigation, and mobile usability for Nigeria’s iconic forum.",
+        metrics: ["Readability Boost", "Mobile-Ready"],
+        role: "Personal Study",
+        year: "2023",
+        overview:
+          "An independent redesign study tackling one of Nigeria’s most recognizable legacy forums—keeping its fast, raw community utility while bringing modern typography and mobile ergonomics to every thread.",
+        highlights: [
+          "Rebuilt thread hierarchy and spacing so long discussions scan effortlessly.",
+          "Reorganized categories and trending boards for thumb-friendly mobile browsing.",
+          "Retained the forum's high-signal character without unnecessary visual bloat."
+        ],
+        drawerMetrics: [
+          { val: "2x", lbl: "Scan Clarity" },
+          { val: "Mobile", lbl: "Thread UX" }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. RENDER & FILTER SELECTED WORKS
+       ========================================================================== */
+    const worksGrid = document.getElementById("works-grid");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+
+    function renderWorks(filter = "all") {
+      const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+      worksGrid.innerHTML = list
+        .map(
+          (p) => `
+        <button class="project-card" type="button" data-id="${p.id}" aria-label="Open ${p.title} case study">
+          <div class="project-card-band ${p.bandClass}">
+            <span>NO. ${p.id}</span>
+            <span>${p.categoryLabel}</span>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">${p.title}</h3>
+            <p class="project-desc">${p.summary}</p>
+            <div class="metric-chips">
+              ${p.metrics.map((m) => `<span class="metric-chip">${m}</span>`).join("")}
+            </div>
+            <div class="project-cta">
+              <span>Inspect Case Study</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </button>
+      `
+        )
+        .join("");
+    }
+
+    renderWorks();
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderWorks(tab.dataset.filter);
+      });
+    });
+
+    /* ==========================================================================
+       3. SLIDE-OVER CASE STUDY DRAWER
+       ========================================================================== */
+    const drawer = document.getElementById("case-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const drawerTag = document.getElementById("drawer-tag");
+    const drawerBody = document.getElementById("drawer-body");
+    const drawerClose = document.getElementById("drawer-close");
+
+    function openDrawer(id) {
+      const p = PROJECTS.find((item) => item.id === id);
+      if (!p) return;
+
+      drawerTag.textContent = `PROJECT // ${p.id} • ${p.categoryLabel}`;
+      drawerBody.innerHTML = `
+        <div>
+          <h2 id="drawer-title" class="drawer-title">${p.title}</h2>
+          <p class="drawer-sub">${p.role} — ${p.year}</p>
+        </div>
+
+        <div class="drawer-metrics">
+          ${p.drawerMetrics
+            .map(
+              (m) => `
+            <div class="drawer-metric-box">
+              <strong>${m.val}</strong>
+              <span>${m.lbl}</span>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+
+        <div>
+          <span class="drawer-section-label">Overview</span>
+          <p class="drawer-sub" style="color: var(--ink); margin-top: 0;">${p.overview}</p>
+        </div>
+
+        <div>
+          <span class="drawer-section-label">Key Execution</span>
+          <ul class="drawer-list">
+            ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    worksGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".project-card");
+      if (card) openDrawer(card.dataset.id);
+    });
+
+    drawerClose.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+    });
+
+    /* ==========================================================================
+       4. INTERACTIVE ACCENT PALETTE SWITCHER (HERO DRAFTING CARD)
+       ========================================================================== */
+    const htmlEl = document.documentElement;
+    const swatchButtons = document.querySelectorAll("[data-set-palette]");
+
+    swatchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        swatchButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        htmlEl.setAttribute("data-palette", btn.dataset.setPalette);
+      });
+    });
+
+    /* ==========================================================================
+       5. LIVE LAGOS (WAT) CLOCK
+       ========================================================================== */
+    const watClock = document.getElementById("wat-clock");
+    function updateClock() {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Lagos",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+        watClock.textContent = `${fmt.format(now)} WAT`;
+      } catch {
+        watClock.textContent = "LAGOS WAT";
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* ==========================================================================
+       6. COPY EMAIL TO CLIPBOARD (IFRAME SAFE)
+       ========================================================================== */
+    const copyBtn = document.getElementById("copy-email-btn");
+    const copyToast = document.getElementById("copy-toast");
+
+    copyBtn.addEventListener("click", () => {
+      const temp = document.createElement("textarea");
+      temp.value = "hello@bami.design";
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // fallback ignored
+      }
+      document.body.removeChild(temp);
+
+      copyToast.classList.add("show");
+      setTimeout(() => copyToast.classList.remove("show"), 2200);
+    });
+  </script>
+</body>
+</html>
